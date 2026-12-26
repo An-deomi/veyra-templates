@@ -5,10 +5,10 @@
     {
       "id": "antigravity",
       "name": "Antigravity",
-      "version": "1.0.0",
-      "author": "Noctalia Community (Veyra port)",
+      "version": "1.1.0",
+      "author": "veyra",
       "category": "ai",
-      "description": "Generates dark and light custom theme seeds for Antigravity and safely merges them into ~/.gemini/config/config.json.",
+      "description": "Generates dark and light custom theme seeds for Antigravity, safely merges them into ~/.gemini/config/config.json, and bundles the matching Antigravity Zero-G Theme Studio preset.",
       "icon": "pixel-sparkles",
       "requires": {
         "paths": [
@@ -25,7 +25,8 @@
       "files": [
         "README.md",
         "antigravity.json",
-        "manifest.json"
+        "manifest.json",
+        "zero-g-preset.json"
       ]
     },
     {
