@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "lazygit",
+  "name": "lazygit",
+  "version": "1.0.0",
+  "author": "veyra",
+  "license": "MIT",
+  "category": "terminal",
+  "icon": "pixel-sliders",
+  "description": "Safely merge Veyra theme colors into lazygit config.yml using native yaml_merge.",
+  "enabledByDefault": false,
+  "requires": {
+    "paths": [
+      "$XDG_CONFIG_HOME/lazygit"
+    ],
+    "binaries": [
+      "lazygit"
+    ],
+    "match": "any"
+  },
+  "mappings": {
+    "accent": "accent",
+    "border": "border",
+    "accentComplementary": "accentComplementary",
+    "bgAccent": "bgAccent",
+    "bgAccentComplementary": "bgAccentComplementary",
+    "bg": "bg",
+    "fg": "fg"
+  },
+  "outputs": [
+    {
+      "source": "theme.yml",
+      "target": "$XDG_CACHE_HOME/quickshell/app-themes/lazygit-theme.yml",
+      "mode": "replace"
+    }
+  ],
+  "hooks": {
+    "postInstall": [],
+    "postApply": [
+      {
+        "type": "yaml_merge",
+        "source": "$XDG_CACHE_HOME/quickshell/app-themes/lazygit-theme.yml",
+        "target": "$XDG_CONFIG_HOME/lazygit/config.yml",
+        "section": "gui",
+        "keys": [
+          "border",
+          "nerdFontsVersion",
+          "theme"
+        ]
+      }
+    ],
+    "undo": [
+      {
+        "type": "yaml_restore",
+        "target": "$XDG_CONFIG_HOME/lazygit/config.yml"
+      }
+    ]
+  }
+}

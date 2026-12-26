@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "neovim",
+  "name": "Neovim",
+  "version": "1.0.0",
+  "author": "veyra",
+  "license": "MIT",
+  "category": "editor",
+  "icon": "pixel-sliders",
+  "description": "Generate nvim_theme.lua for the Veyra palette with optional live RPC reload.",
+  "enabledByDefault": false,
+  "requires": {
+    "paths": [
+      "$XDG_CONFIG_HOME/nvim"
+    ],
+    "binaries": [
+      "nvim"
+    ],
+    "match": "any"
+  },
+  "mappings": {
+    "bg": "bg",
+    "bgSecondary": "bgSecondary",
+    "bgTertiary": "bgTertiary",
+    "bgAccent": "bgAccent",
+    "bgAccentComplementary": "bgAccentComplementary",
+    "overlayBase": "overlayBase",
+    "fg": "fg",
+    "muted": "muted",
+    "border": "border",
+    "accent": "accent",
+    "accentComplementary": "accentComplementary"
+  },
+  "outputs": [
+    {
+      "source": "nvim_theme.lua",
+      "target": "$XDG_CACHE_HOME/quickshell/nvim_theme.lua",
+      "mode": "replace"
+    }
+  ],
+  "hooks": {
+    "postInstall": [],
+    "postApply": [
+      {
+        "type": "script",
+        "path": "hooks/reload.sh",
+        "timeout": 15,
+        "whenChanged": true
+      }
+    ],
+    "undo": []
+  }
+}

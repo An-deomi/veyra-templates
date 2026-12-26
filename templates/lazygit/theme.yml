@@ -1,0 +1,20 @@
+gui:
+  border: 'rounded'
+  nerdFontsVersion: '3'
+  theme:
+    activeBorderColor:
+      - '{{accent}}'
+    inactiveBorderColor:
+      - '{{border}}'
+    optionsTextColor:
+      - '{{accentComplementary}}'
+    selectedLineBgColor:
+      - '{{bgAccent}}'
+    cherryPickedCommitBgColor:
+      - '{{bgAccentComplementary}}'
+    cherryPickedCommitFgColor:
+      - '{{bg}}'
+    unstagedChangesColor:
+      - '{{accentComplementary}}'
+    defaultFgColor:
+      - '{{fg}}'

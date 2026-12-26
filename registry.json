@@ -29,6 +29,85 @@
       ]
     },
     {
+      "id": "btop",
+      "name": "btop",
+      "version": "1.0.0",
+      "author": "veyra",
+      "category": "system",
+      "description": "Generate a dynamic Veyra palette theme for btop.",
+      "icon": "pixel-cpu",
+      "requires": {
+        "paths": [
+          "$XDG_CONFIG_HOME/btop"
+        ],
+        "binaries": [
+          "btop"
+        ],
+        "match": "any"
+      },
+      "hasScriptHooks": false,
+      "path": "templates/btop",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "quickshell.theme"
+      ]
+    },
+    {
+      "id": "lazygit",
+      "name": "lazygit",
+      "version": "1.0.0",
+      "author": "veyra",
+      "category": "terminal",
+      "description": "Safely merge Veyra theme colors into lazygit config.yml using native yaml_merge.",
+      "icon": "pixel-sliders",
+      "requires": {
+        "paths": [
+          "$XDG_CONFIG_HOME/lazygit"
+        ],
+        "binaries": [
+          "lazygit"
+        ],
+        "match": "any"
+      },
+      "hasScriptHooks": false,
+      "path": "templates/lazygit",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "theme.yml"
+      ]
+    },
+    {
+      "id": "neovim",
+      "name": "Neovim",
+      "version": "1.0.0",
+      "author": "veyra",
+      "category": "editor",
+      "description": "Generate nvim_theme.lua for the Veyra palette with optional live RPC reload.",
+      "icon": "pixel-sliders",
+      "requires": {
+        "paths": [
+          "$XDG_CONFIG_HOME/nvim"
+        ],
+        "binaries": [
+          "nvim"
+        ],
+        "match": "any"
+      },
+      "hasScriptHooks": true,
+      "path": "templates/neovim",
+      "files": [
+        "README.md",
+        "hooks/reload.sh",
+        "manifest.json",
+        "nvim_theme.lua"
+      ],
+      "executables": [
+        "hooks/reload.sh"
+      ]
+    },
+    {
       "id": "spicetify",
       "name": "Spotify / Spicetify",
       "version": "1.0.0",
@@ -61,6 +140,32 @@
       "executables": [
         "hooks/refresh.sh",
         "hooks/undo.sh"
+      ]
+    },
+    {
+      "id": "starship",
+      "name": "Starship Prompt",
+      "version": "1.0.0",
+      "author": "veyra",
+      "category": "terminal",
+      "description": "Update [palettes.quickshell] with real hex colors inside starship.toml (works in any terminal).",
+      "icon": "pixel-sliders",
+      "requires": {
+        "paths": [
+          "$XDG_CONFIG_HOME/starship/starship.toml",
+          "$XDG_CONFIG_HOME/starship.toml"
+        ],
+        "binaries": [
+          "starship"
+        ],
+        "match": "any"
+      },
+      "hasScriptHooks": false,
+      "path": "templates/starship",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "palette.toml"
       ]
     },
     {

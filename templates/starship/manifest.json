@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "starship",
+  "name": "Starship Prompt",
+  "version": "1.0.0",
+  "author": "veyra",
+  "license": "MIT",
+  "category": "terminal",
+  "icon": "pixel-sliders",
+  "description": "Update [palettes.quickshell] with real hex colors inside starship.toml (works in any terminal).",
+  "enabledByDefault": false,
+  "requires": {
+    "paths": [
+      "$XDG_CONFIG_HOME/starship/starship.toml",
+      "$XDG_CONFIG_HOME/starship.toml"
+    ],
+    "binaries": [
+      "starship"
+    ],
+    "match": "any"
+  },
+  "mappings": {
+    "bg": "bg",
+    "fg": "fg",
+    "accent": "accent",
+    "accentComplementary": "accentComplementary",
+    "muted": "muted"
+  },
+  "outputs": [
+    {
+      "source": "palette.toml",
+      "target": "$XDG_CONFIG_HOME/starship/starship.toml",
+      "mode": "block",
+      "beginMarker": "# >>> VEYRA starship BEGIN",
+      "endMarker": "# <<< VEYRA starship END"
+    }
+  ],
+  "hooks": {
+    "postInstall": [],
+    "postApply": [],
+    "undo": []
+  }
+}

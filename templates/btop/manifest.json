@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "btop",
+  "name": "btop",
+  "version": "1.0.0",
+  "author": "veyra",
+  "license": "MIT",
+  "category": "system",
+  "icon": "pixel-cpu",
+  "description": "Generate a dynamic Veyra palette theme for btop.",
+  "enabledByDefault": false,
+  "requires": {
+    "paths": [
+      "$XDG_CONFIG_HOME/btop"
+    ],
+    "binaries": [
+      "btop"
+    ],
+    "match": "any"
+  },
+  "mappings": {
+    "bg": "bg",
+    "fg": "fg",
+    "accent": "accent",
+    "accentComplementary": "accentComplementary",
+    "bgAccent": "bgAccent",
+    "bgTertiary": "bgTertiary",
+    "muted": "muted",
+    "border": "border",
+    "terminal_color1": "terminal_color1",
+    "terminal_color2": "terminal_color2",
+    "terminal_color3": "terminal_color3",
+    "terminal_color6": "terminal_color6"
+  },
+  "outputs": [
+    {
+      "source": "quickshell.theme",
+      "target": "$XDG_CONFIG_HOME/btop/themes/quickshell.theme",
+      "mode": "replace"
+    }
+  ],
+  "hooks": {
+    "postInstall": [],
+    "postApply": [],
+    "undo": []
+  }
+}

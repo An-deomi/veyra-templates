@@ -34,7 +34,16 @@ ALLOWED_CATEGORIES: tuple[str, ...] = (
 )
 ALLOWED_CATEGORY_SET = set(ALLOWED_CATEGORIES)
 HOOK_PHASES: tuple[str, ...] = ("postInstall", "postApply", "undo")
-ALLOWED_HOOK_TYPES = {"json_merge", "json_restore", "signal_process", "osc_pty_push", "copy_files", "script"}
+ALLOWED_HOOK_TYPES = {
+    "json_merge",
+    "json_restore",
+    "yaml_merge",
+    "yaml_restore",
+    "signal_process",
+    "osc_pty_push",
+    "copy_files",
+    "script",
+}
 FORBIDDEN_KEYS = {"applyScript", "settingKey", "untrustedImport"}
 
 MAX_FILES_PER_TEMPLATE = 64
@@ -147,6 +156,16 @@ def _validate_hooks(raw: Any, folder: Path, tid: str) -> tuple[bool, set[str]]:
                 if not isinstance(keys, list) or not keys or not all(isinstance(k, str) and k.strip() for k in keys):
                     raise ValidationError(f"{ctx}: 'keys' must be a non-empty array of strings")
             elif kind == "json_restore":
+                if not isinstance(item.get("target"), str) or not item["target"].strip():
+                    raise ValidationError(f"{ctx}: 'target' must be a non-empty string")
+            elif kind == "yaml_merge":
+                for field in ("source", "target", "section"):
+                    if not isinstance(item.get(field), str) or not item[field].strip():
+                        raise ValidationError(f"{ctx}: '{field}' must be a non-empty string")
+                keys = item.get("keys")
+                if not isinstance(keys, list) or not keys or not all(isinstance(k, str) and k.strip() for k in keys):
+                    raise ValidationError(f"{ctx}: 'keys' must be a non-empty array of strings")
+            elif kind == "yaml_restore":
                 if not isinstance(item.get("target"), str) or not item["target"].strip():
                     raise ValidationError(f"{ctx}: 'target' must be a non-empty string")
             elif kind == "signal_process":

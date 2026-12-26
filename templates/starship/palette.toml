@@ -1,0 +1,6 @@
+[palettes.quickshell]
+bg = "{{bg}}"
+fg = "{{fg}}"
+accent = "{{accent}}"
+accentcomplementary = "{{accentComplementary}}"
+muted = "{{muted}}"

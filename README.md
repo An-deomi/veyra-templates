@@ -9,7 +9,11 @@ Install directly from **Veyra Settings (`SUPER + Z`) → Theme Studio → App Te
 | ID | App | Category | Hooks | Guide |
 | :--- | :--- | :--- | :--- | :--- |
 | `antigravity` | Antigravity | `ai` | Declarative (`json_merge` / `json_restore`) | [README](templates/antigravity/README.md) |
+| `btop` | btop | `system` | None (pure theme file) | [README](templates/btop/README.md) |
+| `lazygit` | lazygit | `terminal` | Declarative (`yaml_merge` / `yaml_restore`) | [README](templates/lazygit/README.md) |
+| `neovim` | Neovim | `editor` | Script (`hooks/reload.sh` — consent required) | [README](templates/neovim/README.md) |
 | `spicetify` | Spotify / Spicetify | `audio` | Script (`hooks/refresh.sh`, `hooks/undo.sh` — consent required) | [README](templates/spicetify/README.md) |
+| `starship` | Starship Prompt | `terminal` | None (managed TOML block, hex colors) | [README](templates/starship/README.md) |
 | `veyra-pixel-steam` | Steam (Veyra Pixel / Millennium) | `gaming` | None (pure CSS) | [README](templates/veyra-pixel-steam/README.md) |
 
 ## Contributing
@@ -35,7 +39,7 @@ Contributions are welcome! Follow these guidelines to keep the catalog clean, sa
    - Forbidden keys: `applyScript`, `settingKey`, `untrustedImport`.
    - Package limits: max **64 files**, max **10 MiB per file**, and **no symlinks**.
 4. **Hook policy:**
-   - Strongly prefer safe built-in declarative hooks: `json_merge`, `json_restore`, `signal_process`, `osc_pty_push`, and `copy_files`.
+   - Strongly prefer safe built-in declarative hooks: `json_merge`, `json_restore`, `yaml_merge`, `yaml_restore`, `signal_process`, `osc_pty_push`, and `copy_files`.
    - Only use `type: "script"` when an external CLI reload is unavoidable. Scripts must be executable (`chmod +x`), minimal, and self-contained — Veyra keeps them **disabled by default** behind a per-template user consent toggle.
 5. **Test locally before opening a PR:**
    ```bash
