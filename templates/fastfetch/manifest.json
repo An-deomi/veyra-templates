@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "fastfetch",
+  "name": "Fastfetch",
+  "version": "1.0.0",
+  "author": "veyra",
+  "license": "MIT",
+  "category": "system",
+  "icon": "pixel-cpu",
+  "description": "Veyra pixel-cat Fastfetch layout with exact 24-bit truecolor dynamic palette accents.",
+  "enabledByDefault": false,
+  "requires": {
+    "paths": [
+      "$XDG_CONFIG_HOME/fastfetch"
+    ],
+    "binaries": [
+      "fastfetch"
+    ],
+    "match": "any"
+  },
+  "mappings": {
+    "accent": "accent",
+    "accentComplementary": "accentComplementary",
+    "muted": "muted",
+    "error": "error"
+  },
+  "outputs": [
+    {
+      "source": "fastfetch.jsonc",
+      "target": "$XDG_CONFIG_HOME/fastfetch/config.jsonc",
+      "mode": "replace"
+    },
+    {
+      "source": "fastfetch.jsonc",
+      "target": "$XDG_CONFIG_HOME/fastfetch/themes/veyra.jsonc",
+      "mode": "replace"
+    }
+  ],
+  "hooks": {
+    "postInstall": [],
+    "postApply": [],
+    "undo": []
+  }
+}

@@ -10,6 +10,9 @@ Install directly from **Veyra Settings (`SUPER + Z`) → Theme Studio → App Te
 | :--- | :--- | :--- | :--- | :--- |
 | `antigravity` | Antigravity | `ai` | Declarative (`json_merge` / `json_restore`) | [README](templates/antigravity/README.md) |
 | `btop` | btop | `system` | None (pure theme file) | [README](templates/btop/README.md) |
+| `discord` | Discord / Vesktop | `chat` | None (Neo-Cartoon CSS theme) | [README](templates/discord/README.md) |
+| `fastfetch` | Fastfetch | `system` | None (24-bit truecolor JSONC) | [README](templates/fastfetch/README.md) |
+| `foot` | Foot Terminal | `terminal` | Declarative (`osc_pty_push`) | [README](templates/foot/README.md) |
 | `lazygit` | lazygit | `terminal` | Declarative (`yaml_merge` / `yaml_restore`) | [README](templates/lazygit/README.md) |
 | `neovim` | Neovim | `editor` | Script (`hooks/reload.sh` — consent required) | [README](templates/neovim/README.md) |
 | `spicetify` | Spotify / Spicetify | `audio` | Script (`hooks/refresh.sh`, `hooks/undo.sh` — consent required) | [README](templates/spicetify/README.md) |

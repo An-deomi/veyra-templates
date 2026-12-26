@@ -54,6 +54,86 @@
       ]
     },
     {
+      "id": "discord",
+      "name": "Discord / Vesktop",
+      "version": "2.0.0",
+      "author": "veyra",
+      "category": "chat",
+      "description": "Veyra-Pixel / Neo-Cartoon dynamic theme for Vesktop, Vencord, and BetterDiscord with crisp 2px borders and hard pixel shadows.",
+      "icon": "pixel-chat",
+      "requires": {
+        "paths": [
+          "$XDG_CONFIG_HOME/vesktop",
+          "$XDG_CONFIG_HOME/Vencord",
+          "$XDG_CONFIG_HOME/BetterDiscord",
+          "~/.var/app/dev.vencord.Vesktop/config/vesktop"
+        ],
+        "binaries": [
+          "vesktop",
+          "discord"
+        ],
+        "match": "any"
+      },
+      "hasScriptHooks": false,
+      "path": "templates/discord",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "veyra-discord.css"
+      ]
+    },
+    {
+      "id": "fastfetch",
+      "name": "Fastfetch",
+      "version": "1.0.0",
+      "author": "veyra",
+      "category": "system",
+      "description": "Veyra pixel-cat Fastfetch layout with exact 24-bit truecolor dynamic palette accents.",
+      "icon": "pixel-cpu",
+      "requires": {
+        "paths": [
+          "$XDG_CONFIG_HOME/fastfetch"
+        ],
+        "binaries": [
+          "fastfetch"
+        ],
+        "match": "any"
+      },
+      "hasScriptHooks": false,
+      "path": "templates/fastfetch",
+      "files": [
+        "README.md",
+        "fastfetch.jsonc",
+        "manifest.json"
+      ]
+    },
+    {
+      "id": "foot",
+      "name": "Foot Terminal",
+      "version": "1.0.0",
+      "author": "veyra",
+      "category": "terminal",
+      "description": "Dynamic Foot terminal palette with live declarative OSC PTY reload.",
+      "icon": "pixel-sliders",
+      "requires": {
+        "paths": [
+          "$XDG_CONFIG_HOME/foot"
+        ],
+        "binaries": [
+          "foot",
+          "footclient"
+        ],
+        "match": "any"
+      },
+      "hasScriptHooks": false,
+      "path": "templates/foot",
+      "files": [
+        "README.md",
+        "foot.ini",
+        "manifest.json"
+      ]
+    },
+    {
       "id": "lazygit",
       "name": "lazygit",
       "version": "1.0.0",

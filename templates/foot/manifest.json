@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "foot",
+  "name": "Foot Terminal",
+  "version": "1.0.0",
+  "author": "veyra",
+  "license": "MIT",
+  "category": "terminal",
+  "icon": "pixel-sliders",
+  "description": "Dynamic Foot terminal palette with live declarative OSC PTY reload.",
+  "enabledByDefault": false,
+  "requires": {
+    "paths": [
+      "$XDG_CONFIG_HOME/foot"
+    ],
+    "binaries": [
+      "foot",
+      "footclient"
+    ],
+    "match": "any"
+  },
+  "mappings": {
+    "bg": "bg",
+    "fg": "fg",
+    "accent": "accent",
+    "accentComplementary": "accentComplementary",
+    "muted": "muted",
+    "bgAccent": "bgAccent",
+    "terminal_color0": "terminal_color0",
+    "terminal_color1": "terminal_color1",
+    "terminal_color2": "terminal_color2",
+    "terminal_color3": "terminal_color3",
+    "terminal_color4": "terminal_color4",
+    "terminal_color5": "terminal_color5",
+    "terminal_color6": "terminal_color6",
+    "terminal_color7": "terminal_color7",
+    "terminal_color8": "terminal_color8",
+    "terminal_color9": "terminal_color9",
+    "terminal_color10": "terminal_color10",
+    "terminal_color11": "terminal_color11",
+    "terminal_color12": "terminal_color12",
+    "terminal_color13": "terminal_color13",
+    "terminal_color14": "terminal_color14",
+    "terminal_color15": "terminal_color15"
+  },
+  "outputs": [
+    {
+      "source": "foot.ini",
+      "target": "$XDG_CONFIG_HOME/foot/themes/noctalia",
+      "mode": "replace"
+    }
+  ],
+  "hooks": {
+    "postInstall": [],
+    "postApply": [
+      {
+        "type": "osc_pty_push",
+        "processes": [
+          "foot",
+          "footclient"
+        ],
+        "source": "$XDG_CONFIG_HOME/foot/themes/noctalia",
+        "whenChanged": true
+      }
+    ],
+    "undo": []
+  }
+}
