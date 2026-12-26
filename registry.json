@@ -111,7 +111,7 @@
     {
       "id": "foot",
       "name": "Foot Terminal",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "veyra",
       "category": "terminal",
       "description": "Dynamic Foot terminal palette with live declarative OSC PTY reload.",
@@ -191,7 +191,7 @@
     {
       "id": "spicetify",
       "name": "Spotify / Spicetify",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "veyra",
       "category": "audio",
       "description": "Generate Veyra-Pixel, Comfy, Colorful, and Marketplace color.ini palettes and refresh Spicetify.",

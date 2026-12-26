@@ -1,6 +1,6 @@
 # Foot Terminal
 
-Generates `$XDG_CONFIG_HOME/foot/themes/noctalia` with a harmonized 16-color ANSI palette plus Veyra accent slots (`16`, `17`, `74`, `179`, `244`).
+Generates `$XDG_CONFIG_HOME/foot/themes/veyra` with a harmonized 16-color ANSI palette plus Veyra accent slots (`16`, `17`, `74`, `179`, `244`).
 
 ## Setup
 
@@ -8,7 +8,7 @@ Include the generated theme in `~/.config/foot/foot.ini`:
 
 ```ini
 [main]
-include=~/.config/foot/themes/noctalia
+include=~/.config/foot/themes/veyra
 ```
 
 ## Hooks & Security
