@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "discord",
   "name": "Discord / Vesktop",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "author": "veyra",
   "license": "MIT",
   "category": "chat",
   "icon": "pixel-chat",
-  "description": "Veyra-Pixel / Neo-Cartoon dynamic theme for Vesktop, Vencord, and BetterDiscord with crisp 2px borders and hard pixel shadows.",
+  "description": "Veyra-Pixel dynamic pixel-art theme for Vesktop, Vencord, and BetterDiscord with Silkscreen/Pixelify chrome typography, crisp 2px borders, 3px hard pixel shadows, and a subtle pixel-grid canvas.",
   "enabledByDefault": false,
   "requires": {
     "paths": [
