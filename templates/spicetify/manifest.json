@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "spicetify",
+  "name": "Spotify / Spicetify",
+  "version": "1.0.0",
+  "author": "veyra",
+  "license": "MIT",
+  "category": "audio",
+  "icon": "pixel-music",
+  "description": "Generate Veyra-Pixel, Comfy, Colorful, and Marketplace color.ini palettes and refresh Spicetify.",
+  "enabledByDefault": false,
+  "requires": {
+    "paths": [
+      "$XDG_CONFIG_HOME/spicetify/Themes"
+    ],
+    "binaries": [
+      "spicetify",
+      "~/.spicetify/spicetify"
+    ],
+    "match": "all"
+  },
+  "mappings": {
+    "primary": "primary",
+    "on_primary": "on_primary",
+    "primary_container": "primary_container",
+    "on_primary_container": "on_primary_container",
+    "secondary": "secondary",
+    "tertiary": "tertiary",
+    "on_tertiary": "on_tertiary",
+    "surface": "surface",
+    "surface_variant": "surface_variant",
+    "surface_container_lowest": "surface_container_lowest",
+    "surface_container_low": "surface_container_low",
+    "surface_container": "surface_container",
+    "surface_container_high": "surface_container_high",
+    "surface_container_highest": "surface_container_highest",
+    "on_surface": "on_surface",
+    "on_surface_variant": "on_surface_variant",
+    "on_tertiary_container": "on_tertiary_container",
+    "outline": "outline",
+    "outline_variant": "outline_variant",
+    "error": "error",
+    "on_error": "on_error",
+    "shadow": "shadow"
+  },
+  "outputs": [
+    {
+      "source": "spicetify.ini",
+      "target": "$XDG_CONFIG_HOME/spicetify/Themes/Comfy/color.ini",
+      "requiresParent": "$XDG_CONFIG_HOME/spicetify/Themes/Comfy",
+      "preserveInode": true,
+      "mode": "replace"
+    },
+    {
+      "source": "spicetify_colorful.ini",
+      "target": "$XDG_CONFIG_HOME/spicetify/Themes/Colorful/color.ini",
+      "requiresParent": "$XDG_CONFIG_HOME/spicetify/Themes/Colorful",
+      "preserveInode": true,
+      "mode": "replace"
+    },
+    {
+      "source": "spicetify_marketplace.ini",
+      "target": "$XDG_CONFIG_HOME/spicetify/Themes/marketplace/color.ini",
+      "requiresParent": "$XDG_CONFIG_HOME/spicetify/Themes/marketplace",
+      "preserveInode": true,
+      "mode": "replace"
+    },
+    {
+      "source": "spicetify_veyra_pixel.ini",
+      "target": "$XDG_CONFIG_HOME/spicetify/Themes/Veyra-Pixel/color.ini",
+      "requiresParent": "$XDG_CONFIG_HOME/spicetify/Themes/Veyra-Pixel",
+      "preserveInode": true,
+      "mode": "replace"
+    }
+  ],
+  "hooks": {
+    "postInstall": [],
+    "postApply": [
+      {
+        "type": "script",
+        "path": "hooks/refresh.sh",
+        "timeout": 60,
+        "whenChanged": true
+      }
+    ],
+    "undo": [
+      {
+        "type": "script",
+        "path": "hooks/undo.sh",
+        "timeout": 60
+      }
+    ]
+  }
+}

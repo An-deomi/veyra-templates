@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "repo": "An-deomi/veyra-templates",
+  "templates": [
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "version": "1.0.0",
+      "author": "Noctalia Community (Veyra port)",
+      "category": "ai",
+      "description": "Generates dark and light custom theme seeds for Antigravity and safely merges them into ~/.gemini/config/config.json.",
+      "icon": "pixel-sparkles",
+      "requires": {
+        "paths": [
+          "~/.gemini/config"
+        ],
+        "binaries": [
+          "antigravity",
+          "agy"
+        ],
+        "match": "any"
+      },
+      "hasScriptHooks": false,
+      "path": "templates/antigravity",
+      "files": [
+        "README.md",
+        "antigravity.json",
+        "manifest.json"
+      ]
+    },
+    {
+      "id": "spicetify",
+      "name": "Spotify / Spicetify",
+      "version": "1.0.0",
+      "author": "veyra",
+      "category": "audio",
+      "description": "Generate Veyra-Pixel, Comfy, Colorful, and Marketplace color.ini palettes and refresh Spicetify.",
+      "icon": "pixel-music",
+      "requires": {
+        "paths": [
+          "$XDG_CONFIG_HOME/spicetify/Themes"
+        ],
+        "binaries": [
+          "spicetify",
+          "~/.spicetify/spicetify"
+        ],
+        "match": "all"
+      },
+      "hasScriptHooks": true,
+      "path": "templates/spicetify",
+      "files": [
+        "README.md",
+        "hooks/refresh.sh",
+        "hooks/undo.sh",
+        "manifest.json",
+        "spicetify.ini",
+        "spicetify_colorful.ini",
+        "spicetify_marketplace.ini",
+        "spicetify_veyra_pixel.ini"
+      ],
+      "executables": [
+        "hooks/refresh.sh",
+        "hooks/undo.sh"
+      ]
+    },
+    {
+      "id": "veyra-pixel-steam",
+      "name": "Steam (Veyra Pixel)",
+      "version": "1.0.0",
+      "author": "veyra",
+      "category": "gaming",
+      "description": "Sync Veyra dynamic palette to the Veyra Pixel Millennium Steam theme.",
+      "icon": "pixel-gamepad",
+      "requires": {
+        "paths": [
+          "$XDG_CONFIG_HOME/millennium",
+          "$XDG_DATA_HOME/Steam/millennium/themes/Veyra-Pixel"
+        ],
+        "binaries": [
+          "steam"
+        ],
+        "match": "all"
+      },
+      "hasScriptHooks": false,
+      "path": "templates/veyra-pixel-steam",
+      "files": [
+        "README.md",
+        "colors.css",
+        "manifest.json"
+      ]
+    }
+  ]
+}

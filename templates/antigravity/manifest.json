@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "antigravity",
+  "name": "Antigravity",
+  "version": "1.0.0",
+  "author": "Noctalia Community (Veyra port)",
+  "license": "MIT",
+  "upstream": "https://github.com/noctalia-dev/community-templates/tree/main/antigravity",
+  "category": "ai",
+  "icon": "pixel-sparkles",
+  "description": "Generates dark and light custom theme seeds for Antigravity and safely merges them into ~/.gemini/config/config.json.",
+  "enabledByDefault": false,
+  "requires": {
+    "paths": [
+      "~/.gemini/config"
+    ],
+    "binaries": [
+      "antigravity",
+      "agy"
+    ],
+    "match": "any"
+  },
+  "mappings": {
+    "surface": "surface",
+    "on_surface": "on_surface",
+    "primary": "primary"
+  },
+  "outputs": [
+    {
+      "source": "antigravity.json",
+      "target": "~/.gemini/config/theme.json",
+      "mode": "replace"
+    }
+  ],
+  "hooks": {
+    "postInstall": [],
+    "postApply": [
+      {
+        "type": "json_merge",
+        "source": "~/.gemini/config/theme.json",
+        "target": "~/.gemini/config/config.json",
+        "section": "userSettings",
+        "keys": [
+          "customThemeSeedsDark",
+          "customThemeSeedsLight"
+        ]
+      }
+    ],
+    "undo": [
+      {
+        "type": "json_restore",
+        "target": "~/.gemini/config/config.json"
+      }
+    ]
+  }
+}
