@@ -24,7 +24,7 @@ Official on-demand community app-theming catalog for [Veyra](https://github.com/
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `antigravity` | Antigravity | `1.1.0` | `ai` | Declarative (`json_merge` / `json_restore`) | [README](templates/antigravity/README.md) |
 | `btop` | btop | `1.0.0` | `system` | None (pure theme file) | [README](templates/btop/README.md) |
-| `discord` | Discord / Vesktop | `2.1.0` | `chat` | None (pure CSS) | [README](templates/discord/README.md) |
+| `discord` | Discord / Vesktop | `3.0.0` | `chat` | None (pure CSS) | [README](templates/discord/README.md) |
 | `fastfetch` | Fastfetch | `1.0.0` | `system` | None (24-bit JSONC) | [README](templates/fastfetch/README.md) |
 | `foot` | Foot Terminal | `1.1.0` | `terminal` | Declarative (`osc_pty_push`) | [README](templates/foot/README.md) |
 | `lazygit` | lazygit | `1.0.0` | `terminal` | Declarative (`yaml_merge` / `yaml_restore`) | [README](templates/lazygit/README.md) |
