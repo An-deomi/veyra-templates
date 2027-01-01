@@ -18,7 +18,8 @@ reload_spotify_ui() {
     [[ "${VEYRA_LIVE_SESSION:-0}" == "1" ]] || return 0
     command -v hyprctl >/dev/null 2>&1 || return 0
     command -v python3 >/dev/null 2>&1 || return 0
-    if python3 - <<'PY'
+    local spotify_class=""
+    spotify_class="$(python3 - <<'PY'
 import json, subprocess, sys
 try:
     clients = subprocess.run(["hyprctl", "-j", "clients"], capture_output=True, text=True, timeout=5, check=False)
@@ -26,19 +27,23 @@ try:
     if clients.returncode != 0 or active.returncode != 0:
         sys.exit(1)
     active_id = str(json.loads(active.stdout).get("id", ""))
-    visible = any(
-        str(c.get("class", "")).lower() == "spotify"
-        and c.get("mapped", True)
-        and not c.get("hidden", False)
-        and str((c.get("workspace") or {}).get("id", "")) == active_id
-        for c in json.loads(clients.stdout)
-    )
-    sys.exit(0 if visible else 1)
+    for c in json.loads(clients.stdout):
+        cls = str(c.get("class", ""))
+        if (
+            cls.lower() == "spotify"
+            and c.get("mapped", True)
+            and not c.get("hidden", False)
+            and str((c.get("workspace") or {}).get("id", "")) == active_id
+        ):
+            print(cls)
+            sys.exit(0)
+    sys.exit(1)
 except Exception:
     sys.exit(1)
 PY
-    then
-        hyprctl dispatch "hl.dsp.send_shortcut({ mods = 'CTRL + SHIFT', key = 'R', window = 'class:Spotify' })" >/dev/null 2>&1 || true
+    )" || return 0
+    if [[ -n "$spotify_class" ]]; then
+        hyprctl dispatch "hl.dsp.send_shortcut({ mods = 'CTRL + SHIFT', key = 'R', window = 'class:${spotify_class}' })" >/dev/null 2>&1 || true
     fi
 }
 

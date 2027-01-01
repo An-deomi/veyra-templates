@@ -15,3 +15,8 @@ jobs:
           python-version: "3.12"
       - name: Validate manifests and check registry.json
         run: python3 scripts/build_registry.py --check
+      - name: Validate hook scripts (bash -n & shellcheck)
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck
+          git ls-files -z 'templates/*/hooks/*.sh' | xargs -0 -r -n1 bash -n
+          git ls-files -z 'templates/*/hooks/*.sh' | xargs -0 -r shellcheck -S warning
